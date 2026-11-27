@@ -52,8 +52,8 @@ CoinGecko API      ──┘      │  Cloud Run Jobs +    │     (Cloud)    (C
 ### 1. Clone and configure
 
 ```bash
-git clone https://github.com/ahmedberrada/market-data-pipeline
-cd market-data-pipeline
+git clone https://github.com/Ahmed-Berrada/Market_data_pipeline.git
+cd Market_data_pipeline
 
 cp .env.example .env
 # Edit .env:
