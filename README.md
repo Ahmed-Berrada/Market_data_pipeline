@@ -2,15 +2,14 @@
 
 A production-style data engineering project that ingests, transforms, stores, and serves real-time stock and crypto market data — powered by TimescaleDB, orchestrated with Airflow locally and Cloud Run Jobs in production.
 
-**Live demo:** [marketdatapipeline.ahmedberrada.com](https://marketdatapipeline.ahmedberrada.com/)
-**API docs:** [https://market-data-pipeline-143452331112.europe-west1.run.app/docs](https://market-data-pipeline-143452331112.europe-west1.run.app/docs)
+**Live demo offline:** the backend is no longer hosted (the Cloud Run API and the dashboard have been shut down); run it locally with docker compose (see [Quickstart](#quickstart)).
 
 ---
 
 ## What it does
 
 - Fetches 1-minute OHLCV data for 7 stocks (SPY, NVDA, MSFT, SIE.DE, GOOGL, PLTR, URTH) via Yahoo Finance
-- Fetches 5-minute prices for 4 crypto assets (BTC, ETH, SOL, XRP) via CoinGecko
+- Fetches 5-minute candles for 4 crypto assets (BTC, ETH, SOL, XRP) via CoinGecko, polled every 20 minutes
 - Cleans and validates the data, computes SMA-20, SMA-50, and daily returns
 - Stores everything in **TimescaleDB Cloud** with hypertables, continuous aggregates, and compression
 - Schedules pipelines with **Airflow** (local) and **Cloud Run Jobs + Cloud Scheduler** (production)
@@ -179,7 +178,7 @@ Full interactive docs at `/docs`.
 | Table | Description | Unique index |
 |---|---|---|
 | `stock_prices` | 1-minute OHLCV for stocks | `(time, symbol)` |
-| `crypto_prices` | 5-minute OHLCV for crypto | `(time, symbol)` |
+| `crypto_prices` | 5-minute OHLCV for crypto (ingested every 20 min) | `(time, symbol)` |
 | `price_indicators` | SMA-20, SMA-50, daily return | `(time, symbol, asset_type)` |
 | `pipeline_runs` | Audit log of every pipeline execution | Regular table |
 
@@ -333,6 +332,6 @@ Set `NEXT_PUBLIC_API_URL` to your Cloud Run API URL.
 | API | What for | Limit |
 |---|---|---|
 | Yahoo Finance (yfinance) | Stock OHLCV (1-min intraday) | No official limit (unofficial API) |
-| CoinGecko demo | Crypto OHLCV (5-min candles) | 10,000 req/month |
+| CoinGecko demo | Crypto OHLCV (5-min candles, polled every 20 min) | 10,000 req/month |
 
 No paid API keys required to run this project locally.
